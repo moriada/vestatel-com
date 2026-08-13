@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V.E.S.T.A.</title>
+<style>
+  /* A framed period advertisement, matted on a dark wall. Placeholder art:
+     vesta-ad-0003.jpg (an AI render with its copy baked in). The page is built as a
+     LAYERED composition so the copy can be separated from the scene later — see the
+     .copy block below. */
+  :root {
+    --wall: #14100c;      /* the dark wall behind the frame */
+    --wall2: #1d1710;
+    --mat: #0c0a07;       /* the frame/mat */
+    --dim: #8a7a5f;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: radial-gradient(120% 90% at 50% 20%, var(--wall2), var(--wall));
+    color: var(--dim); font: 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 3vh 4vw 2vh;
+  }
+
+  /* The advert — a portrait plate in a thin frame. Sized to sit within the viewport. */
+  figure.ad {
+    position: relative; margin: 0; max-height: 90vh;
+    border: 6px solid var(--mat); border-radius: 2px;
+    box-shadow: 0 2px 4px #0008, 0 24px 60px -18px #000c, inset 0 0 0 1px #ffffff10;
+    background: var(--mat);
+  }
+  figure.ad .scene {
+    display: block; max-height: calc(90vh - 12px); max-width: 100%;
+    width: auto; height: auto;
+  }
+
+  /* ── THE COPY LAYER ─────────────────────────────────────────────────────────────
+     0003's copy is baked into the scene, so this overlay is left OFF for the
+     placeholder. To take the copy into your own hands: render a text-free plate,
+     drop it in as .scene above, then delete the comment markers around this block and
+     edit freely. Tone lives in the words; placement lives in the CSS coordinates
+     (top/left, in % of the plate) — nudge them to taste. */
+  /*
+  .copy { position: absolute; inset: 0; padding: 5% 6%; pointer-events: none;
+          color: #f3ead6; text-shadow: 0 1px 3px #000a; }
+  .copy h1   { position: absolute; top: 4%;  left: 6%; width: 60%; margin: 0;
+               font: 700 clamp(20px, 3.6vw, 44px)/1.05 "Helvetica Neue", Arial, sans-serif; }
+  .copy .body{ position: absolute; top: 16%; left: 6%; width: 34%; margin: 0;
+               font-size: clamp(11px, 1.3vw, 17px); }
+  .copy .tag { position: absolute; top: 30%; left: 6%; font-weight: 700; }
+  */
+  /* ──────────────────────────────────────────────────────────────────────────── */
+
+  footer { margin-top: 1.4rem; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--dim); opacity: 0.7; }
+</style>
+</head>
+<body>
+  <figure class="ad">
+    <!-- SCENE: the background plate. Swap this for a text-free render when you want
+         the copy layer to take over. -->
+    <img class="scene" src="vesta-ad-0003.jpg"
+         alt="V.E.S.T.A. — The warmth of home. The intelligence of tomorrow.">
+
+    <!--
+    <div class="copy">
+      <h1>The warmth of home.<br>The intelligence of tomorrow.</h1>
+      <p class="body">V.E.S.T.A. is the central nervous system of your home. From the
+        kitchen to the study, from the nursery to the garage — she watches over
+        everything that matters, so you don't have to.</p>
+      <p class="tag">She tends the hearth.</p>
+    </div>
+    -->
+  </figure>
+
+  <footer>VESTATEL &middot; EST. 1973 &middot; vestatel.com</footer>
+</body>
+</html>
